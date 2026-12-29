@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+
+@theme inline {
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-accent: var(--accent);
+}
+@theme {
+  --color-ink: #060a12;
+  --color-panel: #0c1320;
+  --color-line: #1c2738;
+  --color-soft: #a3b1c6;
+  --color-dim: #7f8ea6;
+}
+:root { --accent: #22d3ee; color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { @apply bg-ink font-sans text-slate-100 antialiased; overflow-x: clip; }
+h1, h2, h3 { @apply font-display; text-wrap: balance; }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@utility wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+@utility card { @apply rounded-2xl border border-line bg-panel; }
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-medium transition; }
+@utility btn-solid { @apply bg-accent text-ink hover:brightness-110; }
+@utility btn-line { @apply border border-line bg-panel/60 hover:border-accent hover:text-accent; }
+@utility field {
+  @apply w-full rounded-xl border border-line bg-ink px-4 py-3 text-base placeholder:text-dim focus:border-accent focus:outline-none;
+}
+.hero-glow {
+  background:
+    radial-gradient(70rem 44rem at 50% -6rem, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+    radial-gradient(36rem 26rem at 88% 60%, #3b82f61f, transparent 70%);
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
