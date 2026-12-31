@@ -1,39 +1,108 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource-variable/instrument-sans';
-@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/onest';
+@import '@fontsource-variable/unbounded';
 
 @theme inline {
-  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --font-display: 'Unbounded Variable', 'Onest Variable', sans-serif;
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: color-mix(in oklab, var(--accent) 85%, white);
 }
 @theme {
-  --color-ink: #060a12;
-  --color-panel: #0c1320;
-  --color-line: #1c2738;
-  --color-soft: #a3b1c6;
-  --color-dim: #7f8ea6;
+  --color-page: #080b12;
+  --color-card: #0d111c;
+  --color-raised: #151b2a;
+  --color-ink: #f8fafc;
+  --color-soft: #94a3b8;
+  --color-line: #1e2638;
+  --color-violet: #8b5cf6;
+  --color-lime: #a3ff12;
 }
-:root { --accent: #22d3ee; color-scheme: dark; }
-html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
-body { @apply bg-ink font-sans text-slate-100 antialiased; overflow-x: clip; }
-h1, h2, h3 { @apply font-display; text-wrap: balance; }
-::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* --accent is set from the admin (data.jsx) */
+:root { --accent: #00e5ff; --on-accent: #080b12; color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; background: var(--color-page); }
+body { @apply font-sans text-ink antialiased; overflow-x: clip; }
+h1, h2 { @apply font-display; text-wrap: balance; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible:not(input, textarea) { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-@utility wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-@utility card { @apply rounded-2xl border border-line bg-panel; }
-@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-6 py-2.5 font-medium transition; }
-@utility btn-solid { @apply bg-accent text-ink hover:brightness-110; }
-@utility btn-line { @apply border border-line bg-panel/60 hover:border-accent hover:text-accent; }
-@utility field {
-  @apply w-full rounded-xl border border-line bg-ink px-4 py-3 text-base placeholder:text-dim focus:border-accent focus:outline-none;
+@utility wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility section { @apply wrap py-20 sm:py-32; }
+@utility heading { @apply font-display text-[clamp(1.85rem,4.6vw,3.75rem)] leading-[1.08] font-medium tracking-[-0.045em]; }
+@utility card { @apply rounded-3xl border border-line bg-card; }
+@utility chip { @apply rounded-full border border-line bg-raised/60 px-3 py-1 text-[0.9rem] text-ink/85; }
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full px-6 font-medium whitespace-nowrap transition duration-300 active:scale-[0.97]; }
+@utility btn-solid {
+  @apply bg-accent text-on-accent;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 8px 30px -10px var(--accent);
+  &:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 12px 44px -8px var(--accent); }
 }
-.hero-glow {
+@utility btn-line { @apply border border-ink/20 bg-ink/5 text-ink backdrop-blur-sm hover:border-accent hover:text-accent-text; }
+@utility icon-btn { @apply grid size-11 shrink-0 place-items-center rounded-full transition hover:bg-ink/10 hover:text-accent-text; }
+@utility field { @apply w-full rounded-2xl border border-line bg-raised/60 px-4 py-3 text-base text-ink placeholder:text-soft focus:border-accent focus:outline-none; }
+@utility link-line {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s;
+  &:hover { background-size: 100% 1px; }
+}
+@utility text-gradient {
+  background: linear-gradient(100deg, var(--accent) 10%, #a78bfa 90%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* Border that fades from the accent to violet; --glow follows the pointer when useSpotlight is attached */
+@layer components { .edge { position: relative; isolation: isolate; } }
+.edge::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1px; pointer-events: none;
   background:
-    radial-gradient(70rem 44rem at 50% -6rem, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
-    radial-gradient(36rem 26rem at 88% 60%, #3b82f61f, transparent 70%);
+    radial-gradient(18rem 18rem at var(--x, -20rem) var(--y, -20rem), var(--accent), transparent 70%),
+    linear-gradient(140deg, color-mix(in srgb, var(--accent) 45%, transparent), rgb(255 255 255 / 0.07) 35% 65%, rgb(139 92 246 / 0.5));
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Navbar glass, and the glossy pill whose shine follows the pointer */
+.glass {
+  background: rgb(13 17 28 / 0.78);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 14px 40px -16px rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(20px) saturate(1.7);
+}
+.glass-panel { background: rgb(13 17 28 / 0.9); }
+.gloss {
+  background:
+    radial-gradient(4rem 2.5rem at var(--x, 50%) var(--y, 0%), rgb(255 255 255 / 0.28), transparent 75%),
+    linear-gradient(rgb(255 255 255 / 0.13), color-mix(in srgb, var(--accent) 18%, transparent));
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 4px 16px -4px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+/* Page background: a faint grid and three slow lights. Plain gradients, moved with transform only. */
+.lights { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--color-page); }
+.lights i { position: absolute; border-radius: 50%; animation: drift 26s ease-in-out infinite alternate; }
+.lights i:nth-child(1) { width: 70vmax; height: 70vmax; top: -34vmax; right: -18vmax; background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 17%, transparent), transparent); }
+.lights i:nth-child(2) { width: 62vmax; height: 62vmax; bottom: -30vmax; left: -22vmax; background: radial-gradient(closest-side, rgb(139 92 246 / 0.2), transparent); animation-duration: 34s; animation-direction: alternate-reverse; }
+.lights::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(rgb(148 163 184 / 0.055) 1px, transparent 1px) 0 0 / 72px 72px, linear-gradient(90deg, rgb(148 163 184 / 0.055) 1px, transparent 1px) 0 0 / 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000, transparent);
+}
+@keyframes drift { to { transform: translate3d(-9vw, 8vh, 0) scale(1.14); } }
+
+/* Signals travelling along drawn lines (hero orbit, skill glyphs) and stretched ones (.packets) */
+.signal { stroke-dasharray: 0.14 1; animation: signal 2.6s linear infinite; }
+.packets { stroke-dasharray: 16 120; animation: packets 1.8s linear infinite; }
+.divider-signal { stroke-dasharray: 140 1600; animation: divider 8s linear infinite; }
+@keyframes divider { from { stroke-dashoffset: 140; } to { stroke-dashoffset: -1600; } }
+@keyframes packets { from { stroke-dashoffset: 136; } to { stroke-dashoffset: 0; } }
+@keyframes signal { from { stroke-dashoffset: 1.14; } to { stroke-dashoffset: 0; } }
+.spin { animation: spin 60s linear infinite; transform-box: fill-box; transform-origin: center; }
+.blink { animation: blink 2.4s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.float { animation: float 7s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(-7px); } to { transform: translateY(9px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lights i, .signal, .packets, .divider-signal, .spin, .blink, .float { animation: none; }
+}

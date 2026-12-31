@@ -11,9 +11,9 @@ const PATHS = {
 export default function Socials() {
   const { settings: s } = usePortfolio()
   const links = [['GitHub', s.github], ['LinkedIn', s.linkedin], ['Facebook', s.facebook], ['WhatsApp', s.whatsapp]]
-  const cls = 'grid size-11 place-items-center rounded-full border border-line text-soft transition hover:border-accent hover:text-accent'
+  const cls = 'icon-btn border border-ink/15 bg-ink/5 hover:border-accent'
   return (
-    <div className="flex gap-3">
+    <div className="flex gap-2">
       {links.filter(([, url]) => url).map(([name, url]) => (
         <a key={name} href={url} target="_blank" rel="noreferrer" aria-label={name} className={cls}>
           <svg viewBox="0 0 24 24" className="size-4.5" fill="currentColor" aria-hidden="true"><path d={PATHS[name]} /></svg>

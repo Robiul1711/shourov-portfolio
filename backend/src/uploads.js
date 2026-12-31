@@ -6,7 +6,7 @@ import { v2 as cloudinary } from 'cloudinary' // reads CLOUDINARY_URL itself
 import { config, ROOT } from './config.js'
 
 export const UPLOAD_DIR = path.join(ROOT, 'uploads')
-await fs.mkdir(UPLOAD_DIR, { recursive: true })
+if (!config.cloudinaryUrl) await fs.mkdir(UPLOAD_DIR, { recursive: true }) // serverless disks are read-only
 
 export const receiveFile = multer({
   storage: multer.memoryStorage(),

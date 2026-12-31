@@ -19,8 +19,8 @@ function useLoad(path) {
   return { data, setData, error, setError, load }
 }
 
-const Title = ({ children }) => <h1 className="text-3xl font-semibold">{children}</h1>
-const Problem = ({ children }) => children ? <p role="alert" className="my-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-rose-300">{children}</p> : null
+const Title = ({ children }) => <h1 className="text-4xl font-semibold tracking-[-0.03em]">{children}</h1>
+const Problem = ({ children }) => children ? <p role="alert" className="my-4 rounded-2xl border border-bad/40 bg-bad/10 px-4 py-3 text-bad">{children}</p> : null
 
 export function ResourcePage({ name }) {
   const r = RESOURCES[name]
@@ -72,24 +72,24 @@ export function ResourcePage({ name }) {
       {!data && !error && <p className="mt-6 text-soft">Loading…</p>}
       {data?.length === 0 && <p className="mt-6 text-soft">Nothing here yet. Add your first {r.singular}.</p>}
       {data?.length > 0 && (
-        <ul className="mt-6 divide-y divide-line rounded-xl border border-line bg-panel">
+        <ul className="card mt-6 divide-y divide-line">
           {data.map((item, i) => (
-            <li key={item._id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
+            <li key={item._id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-4 sm:px-6">
               {r.image && (item.image
-                ? <img src={asset(item.image)} alt="" className="h-12 w-20 rounded-md object-cover" />
-                : <span className="grid h-12 w-20 place-items-center rounded-md border border-dashed border-line text-xs text-soft">No image</span>)}
+                ? <img src={asset(item.image)} alt="" className="h-14 w-24 rounded-xl border border-line object-cover" />
+                : <span className="grid h-14 w-24 place-items-center rounded-xl border border-dashed border-line text-sm text-soft">No image</span>)}
               <div className="min-w-40 flex-1">
-                <p className="font-medium">
+                <p className="text-lg font-medium">
                   {r.title(item)}
-                  {r.badges?.(item).map((b) => <span key={b} className="ml-2 rounded bg-line px-2 py-0.5 text-xs font-normal text-soft">{b}</span>)}
+                  {r.badges?.(item).map((b) => <span key={b} className="ml-2 inline-block rounded-full bg-tint px-2.5 py-0.5 text-sm font-normal text-accent-text">{b}</span>)}
                 </p>
-                <p className="text-sm text-soft">{r.detail(item)}</p>
+                <p className="text-soft">{r.detail(item)}</p>
               </div>
               <div className="flex">
                 <button className="icon-btn" aria-label={`Move ${r.title(item)} up`} disabled={busy || i === 0} onClick={() => move(i, -1)}><ArrowUp className="size-4" /></button>
                 <button className="icon-btn" aria-label={`Move ${r.title(item)} down`} disabled={busy || i === data.length - 1} onClick={() => move(i, 1)}><ArrowDown className="size-4" /></button>
                 <button className="icon-btn" aria-label={`Edit ${r.title(item)}`} onClick={() => setEditing(item)}><Pencil className="size-4" /></button>
-                <button className="icon-btn hover:text-rose-400" aria-label={`Delete ${r.title(item)}`} disabled={busy} onClick={() => confirm(`Delete "${r.title(item)}"? This cannot be undone.`) && run(() => api('DELETE', `/admin/${name}/${item._id}`))}><Trash2 className="size-4" /></button>
+                <button className="icon-btn hover:text-bad" aria-label={`Delete ${r.title(item)}`} disabled={busy} onClick={() => confirm(`Delete "${r.title(item)}"? This cannot be undone.`) && run(() => api('DELETE', `/admin/${name}/${item._id}`))}><Trash2 className="size-4" /></button>
               </div>
             </li>
           ))}
@@ -120,16 +120,16 @@ export function MessagesPage() {
       {data?.length === 0 && <p className="mt-6 text-soft">No messages yet. Anything sent from the contact form shows up here.</p>}
       <ul className="mt-6 space-y-4">
         {data?.map((m) => (
-          <li key={m._id} className={`rounded-xl border bg-panel p-5 ${m.read ? 'border-line' : 'border-accent/60'}`}>
+          <li key={m._id} className={`rounded-3xl border bg-card p-5 sm:p-6 ${m.read ? 'border-line' : 'border-accent'}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-medium">{m.name}{!m.read && <span className="ml-2 text-sm text-accent">New</span>}</p>
-                <a href={`mailto:${m.email}`} className="wrap-anywhere text-accent">{m.email}</a>
+                <p className="font-medium">{m.name}{!m.read && <span className="ml-2 rounded-full bg-accent px-2.5 py-0.5 text-sm text-on-accent">New</span>}</p>
+                <a href={`mailto:${m.email}`} className="wrap-anywhere text-accent-text">{m.email}</a>
                 <p className="text-sm text-soft">{new Date(m.createdAt).toLocaleString()}</p>
               </div>
               <div className="flex">
                 <button className="icon-btn" aria-label={m.read ? 'Mark as unread' : 'Mark as read'} onClick={() => run(() => api('PATCH', `/admin/messages/${m._id}`, { read: !m.read }))}>{m.read ? <Mail className="size-4" /> : <MailOpen className="size-4" />}</button>
-                <button className="icon-btn hover:text-rose-400" aria-label="Delete message" onClick={() => confirm(`Delete the message from ${m.name}?`) && run(() => api('DELETE', `/admin/messages/${m._id}`))}><Trash2 className="size-4" /></button>
+                <button className="icon-btn hover:text-bad" aria-label="Delete message" onClick={() => confirm(`Delete the message from ${m.name}?`) && run(() => api('DELETE', `/admin/messages/${m._id}`))}><Trash2 className="size-4" /></button>
               </div>
             </div>
             <p className="mt-3 wrap-anywhere whitespace-pre-line">{m.message}</p>
@@ -157,14 +157,14 @@ export function AccountPage() {
   return (
     <>
       <Title>Change password</Title>
-      <form onSubmit={submit} className="mt-6 max-w-sm space-y-5">
+      <form onSubmit={submit} className="card mt-6 max-w-md space-y-5 p-6 sm:p-8">
         <label className="block"><span className="mb-1.5 block font-medium">Current password</span>
           <input className="field" type="password" name="currentPassword" required autoComplete="current-password" /></label>
         <label className="block"><span className="mb-1.5 block font-medium">New password</span>
           <input className="field" type="password" name="newPassword" required minLength={10} maxLength={72} autoComplete="new-password" />
           <span className="mt-1.5 block text-sm text-soft">At least 10 characters</span></label>
         <button className="btn btn-solid">Change password</button>
-        <p role="status" className={state.error ? 'text-rose-400' : 'text-emerald-400'}>{state.error || state.ok}</p>
+        <p role="status" className={state.error ? 'text-bad' : 'text-good'}>{state.error || state.ok}</p>
       </form>
     </>
   )

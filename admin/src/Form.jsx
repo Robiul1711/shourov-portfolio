@@ -45,7 +45,7 @@ function UploadButton({ accept, label, onDone, onBusy }) {
       <button type="button" className="btn btn-line" disabled={state.busy} onClick={() => input.current.click()}>
         <Upload className="size-4" /> {state.busy ? 'Uploading…' : label}
       </button>
-      {state.error && <span role="alert" className="mt-2 block text-rose-400">{state.error}</span>}
+      {state.error && <span role="alert" className="mt-2 block text-bad">{state.error}</span>}
     </span>
   )
 }
@@ -62,7 +62,7 @@ function Control({ f, id, value, onChange, onBusy }) {
     case 'select':
       return <select {...common}>{f.options.map((o) => <option key={o} value={o}>{o[0].toUpperCase() + o.slice(1)}</option>)}</select>
     case 'color':
-      return <input {...common} type="color" className="h-11 w-24 rounded-lg border border-line bg-ink p-1" />
+      return <input {...common} type="color" className="h-11 w-24 rounded-2xl border border-line bg-raised p-1" />
     case 'number':
       return <input {...common} type="number" min={f.min} max={f.max} />
     case 'image':
@@ -70,8 +70,8 @@ function Control({ f, id, value, onChange, onBusy }) {
       return (
         <div className="flex flex-wrap items-center gap-4">
           {value && (f.type === 'image'
-            ? <img src={asset(value)} alt="" className="h-24 rounded-lg border border-line object-cover" />
-            : <a href={asset(value)} target="_blank" rel="noreferrer" className="text-accent underline">Open current file</a>)}
+            ? <img src={asset(value)} alt="" className="h-24 rounded-2xl border border-line object-cover" />
+            : <a href={asset(value)} target="_blank" rel="noreferrer" className="text-accent-text underline">Open current file</a>)}
           <UploadButton accept={f.type === 'image' ? IMAGES : 'application/pdf'} label={value ? 'Replace' : 'Upload'} onDone={onChange} onBusy={onBusy} />
           {value && <button type="button" className="btn btn-line" onClick={() => onChange('')}>Remove</button>}
         </div>
@@ -81,8 +81,8 @@ function Control({ f, id, value, onChange, onBusy }) {
         <div className="flex flex-wrap items-center gap-3">
           {value.map((url) => (
             <div key={url} className="relative">
-              <img src={asset(url)} alt="" className="h-24 rounded-lg border border-line object-cover" />
-              <button type="button" aria-label="Remove screenshot" className="icon-btn absolute top-1 right-1 bg-ink/80" onClick={() => onChange((v) => v.filter((u) => u !== url))}><Trash2 className="size-4" /></button>
+              <img src={asset(url)} alt="" className="h-24 rounded-2xl border border-line object-cover" />
+              <button type="button" aria-label="Remove screenshot" className="icon-btn absolute top-1 right-1 bg-card/90" onClick={() => onChange((v) => v.filter((u) => u !== url))}><Trash2 className="size-4" /></button>
             </div>
           ))}
           <UploadButton accept={IMAGES} label="Add screenshot" onDone={(url) => onChange((v) => [...v, url])} onBusy={onBusy} />
@@ -140,10 +140,10 @@ export default function Form({ fields, item, onSave, onCancel }) {
   }
 
   return (
-    <form onSubmit={submit} className="max-w-3xl">
+    <form onSubmit={submit} className="card max-w-4xl px-5 pt-6 sm:px-8 sm:pt-8">
       <div className="grid gap-x-5 gap-y-6 sm:grid-cols-2">
         {fields.map((f) => {
-          if (f.heading) return <h2 key={f.heading} className="mt-4 border-b border-line pb-2 text-xl font-semibold sm:col-span-2">{f.heading}</h2>
+          if (f.heading) return <h2 key={f.heading} className="mt-4 border-b border-line pb-3 text-2xl font-semibold tracking-tight first:mt-0 sm:col-span-2">{f.heading}</h2>
           const id = `field-${f.name}`
           if (f.type === 'checkbox') {
             return (
@@ -161,10 +161,10 @@ export default function Form({ fields, item, onSave, onCancel }) {
           )
         })}
       </div>
-      <div className="sticky bottom-0 mt-8 flex flex-wrap items-center gap-3 border-t border-line bg-ink py-4">
+      <div className="sticky bottom-0 mt-8 flex flex-wrap items-center gap-3 border-t border-line bg-card py-4">
         <button className="btn btn-solid" disabled={state.saving || uploads > 0}>{state.saving ? 'Saving…' : 'Save'}</button>
         {onCancel && <button type="button" className="btn btn-line" onClick={() => (!dirty || confirm('Discard your changes?')) && onCancel()}>Cancel</button>}
-        <p role="status" className={state.error ? 'text-rose-400' : 'text-emerald-400'}>{state.error || (state.saved && 'Saved. The site is updated.')}</p>
+        <p role="status" className={state.error ? 'text-bad' : 'text-good'}>{state.error || (state.saved && 'Saved. The site is updated.')}</p>
       </div>
     </form>
   )
