@@ -2,10 +2,12 @@ import { MotionConfig } from 'framer-motion'
 import { StrictMode, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+import BackToTop from './components/BackToTop'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import { PortfolioProvider } from './data'
 import './index.css'
+import { spotlight } from './motion'
 import Home from './pages/Home'
 import NotFound from './pages/NotFound'
 import Project from './pages/Project'
@@ -21,10 +23,13 @@ function ScrollManager() {
   return null
 }
 
+document.addEventListener('pointermove', spotlight, { passive: true })
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <div className="lights" aria-hidden="true"><i /><i /></div>
         <PortfolioProvider>
           <Header />
           <Routes>
@@ -34,6 +39,7 @@ createRoot(document.getElementById('root')).render(
             <Route path="*" element={<NotFound />} />
           </Routes>
           <Footer />
+          <BackToTop />
           <ScrollManager />
         </PortfolioProvider>
       </BrowserRouter>

@@ -4,10 +4,10 @@ const ordered = (list) => list.map((item, order) => ({ ...item, order }))
 export const settings = {
   name: 'Md Mominul Islam',
   logoText: 'shourav',
-  role: 'Full-Stack Developer (Python / JavaScript)',
+  role: 'Full-Stack Developer | Python, JavaScript & AI Engineer',
   headlines: ['AI, LLM & agentic systems', 'Django & FastAPI backends', 'React front ends'],
   intro:
-    'I design, build and deploy end-to-end systems, from data models and APIs to responsive UI, and add LLM agents that automate real business processes.',
+    "I'm Md Mominul Islam, a Full-Stack Developer with 2+ years of experience building scalable applications, intelligent AI systems, and modern digital products. I specialize in Python, Django, React, and AI-powered automation, transforming complex business requirements into reliable production-ready solutions.",
   aboutTitle: 'From requirements to production',
   about:
     'Full-Stack Developer (Python, JavaScript/React) with 2+ years of experience designing, building and deploying end-to-end systems: data modeling, API design, responsive UI/UX, CI/CD, cloud hosting and monitoring.\n\nI build LLM integrations and agentic workflows (OpenAI function calling, Anthropic, LangChain, RAG) that automate approvals, scheduled jobs, notifications and bulk data imports. I have shipped 8+ production products, including a live iOS app and a React + Django marketplace.',
@@ -22,6 +22,7 @@ export const settings = {
   location: 'Dhaka, Bangladesh',
   github: 'https://github.com/shourav98',
   linkedin: 'https://linkedin.com/in/mominul98',
+  accentColor: '#00e5ff',
   metaTitle: 'Md Mominul Islam | Full-Stack Developer, AI & Agentic Systems',
   metaDescription:
     'Full-Stack Developer in Dhaka working with Python, Django, FastAPI and React, building LLM integrations and agentic workflows.',
@@ -116,12 +117,11 @@ export const projects = ordered([
 ])
 
 const skillGroups = {
-  Languages: ['Python', 'JavaScript (ES6+)', 'SQL', 'HTML5', 'CSS3'],
-  Backend: ['Django', 'Django REST Framework', 'Django Channels', 'FastAPI', 'Flask', 'Celery', 'REST API Design', 'WebSockets', 'JWT', 'OAuth2'],
-  Frontend: ['React', 'Vite', 'Tailwind CSS', 'TanStack Query', 'React Router', 'Axios', 'Recharts', 'Ant Design', 'Responsive UI'],
-  'AI / Agentic': ['OpenAI (GPT-4o, function calling)', 'Anthropic', 'LangChain', 'RAG', 'Prompt Engineering', 'Agent Workflows', 'Pinecone', 'Qdrant', 'Langfuse'],
-  Databases: ['PostgreSQL', 'MySQL', 'Redis', 'Elasticsearch'],
-  'DevOps & Cloud': ['Git', 'GitHub Actions', 'CI/CD', 'Docker', 'Docker Compose', 'Nginx', 'AWS (EC2, S3, Lambda)', 'Deployment & Monitoring'],
+  'Backend Engineering': ['Python', 'Django', 'Django REST Framework', 'FastAPI', 'Flask', 'Celery', 'Django Channels', 'REST API Design', 'WebSockets', 'JWT', 'OAuth2'],
+  'Frontend Development': ['JavaScript (ES6+)', 'React', 'Vite', 'Tailwind CSS', 'TanStack Query', 'React Router', 'Axios', 'Recharts', 'Ant Design', 'Responsive UI', 'HTML5', 'CSS3'],
+  'AI & Agentic Systems': ['OpenAI (GPT-4o, function calling)', 'Anthropic', 'LangChain', 'RAG', 'Prompt Engineering', 'Agent Workflows', 'Pinecone', 'Qdrant', 'Langfuse'],
+  'Database Engineering': ['PostgreSQL', 'MySQL', 'Redis', 'Elasticsearch', 'SQL'],
+  'DevOps & Cloud': ['Docker', 'Docker Compose', 'AWS (EC2, S3, Lambda)', 'Git', 'GitHub Actions', 'CI/CD', 'Nginx', 'Deployment & Monitoring'],
   Integrations: ['Stripe', 'RevenueCat', 'Firebase', 'Google OAuth2', 'Google Calendar API', 'WhatsApp Cloud API', 'Twilio', 'OpenAPI/Swagger'],
 }
 export const skills = ordered(

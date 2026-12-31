@@ -1,39 +1,89 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, FolderGit2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { asset } from '../api'
+import ProjectVisual from './ProjectVisual'
 
-/** The uploaded image, or a drawn cover while a project has none. */
-export function Cover({ project, className = '' }) {
-  if (project.image) {
-    return <img src={asset(project.image)} alt={`${project.title} screenshot`} loading="lazy" className={`object-cover object-top ${className}`} />
-  }
+const Tech = ({ project, count }) => {
+  const rest = project.technologies.length - count
   return (
-    <div
-      aria-hidden="true"
-      className={`relative flex items-end overflow-hidden bg-[radial-gradient(circle_at_80%_10%,color-mix(in_srgb,var(--accent)_38%,transparent),transparent_60%)] p-6 ${className}`}
-    >
-      <span className="font-display text-5xl leading-none font-bold tracking-tight text-white/90 sm:text-6xl">{project.title}</span>
-    </div>
+    <ul className="flex flex-wrap gap-2">
+      {project.technologies.slice(0, count).map((t) => <li key={t} className="chip">{t}</li>)}
+      {rest > 0 && <li className="chip text-soft">+{rest}</li>}
+    </ul>
   )
 }
 
-export default function ProjectCard({ project }) {
+/** Links that leave the site. They sit above the stretched link that covers the whole project. */
+function Outside({ project: p }) {
+  const cls = 'relative z-20 inline-flex min-h-11 items-center gap-1.5 text-accent-text'
   return (
-    <Link to={`/projects/${project.slug}`} className="card group flex h-full flex-col overflow-hidden transition hover:border-accent/60">
-      <div className="overflow-hidden border-b border-line">
-        <Cover project={project} className="aspect-16/9 w-full transition duration-500 group-hover:scale-[1.03]" />
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="text-2xl font-semibold">{project.title}</h3>
-          <ArrowUpRight className="mt-1 size-5 shrink-0 text-dim transition group-hover:text-accent" />
+    <>
+      {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer" className={cls}><span className="link-line">Live site</span><ArrowUpRight className="size-4" /></a>}
+      {p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noreferrer" className={cls}><span className="link-line">Source code</span><FolderGit2 className="size-4" /></a>}
+    </>
+  )
+}
+
+const Title = ({ project, className }) => (
+  <h3 className={`font-display font-medium tracking-[-0.045em] ${className}`}>
+    <Link to={`/projects/${project.slug}`} className="transition-colors group-hover:text-accent-text after:absolute after:inset-0 after:z-10 after:content-['']">{project.title}</Link>
+  </h3>
+)
+
+/** Full-width case: the first is a wide stage, the next ones alternate sides with an overlapping panel. */
+export function ProjectCase({ project: p, index }) {
+  const meta = [p.category, p.role].filter(Boolean).join(', ')
+  const links = (
+    <div className="flex flex-wrap items-center gap-x-6">
+      <span aria-hidden="true" className="inline-flex min-h-11 items-center gap-1.5 font-medium">Case study <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
+      <Outside project={p} />
+    </div>
+  )
+  if (index === 0) {
+    return (
+      <article className="group relative">
+        <ProjectVisual project={p} className="aspect-video" />
+        <div className="mt-7 grid gap-x-12 gap-y-5 lg:grid-cols-[1.1fr_1fr]">
+          <div>
+            <Title project={p} className="text-[clamp(2.4rem,7.5vw,6rem)] leading-none" />
+            <p className="mt-4 text-soft">{meta}</p>
+          </div>
+          <div className="space-y-5">
+            <p className="text-xl leading-snug sm:text-2xl">{p.summary}</p>
+            <Tech project={p} count={7} />
+            {links}
+          </div>
         </div>
-        <p className="mt-2 text-soft">{project.summary}</p>
-        <p className="mt-auto pt-5 font-mono text-sm text-dim">
-          {project.technologies.slice(0, 4).join(' · ')}
-          {project.technologies.length > 4 && ` +${project.technologies.length - 4}`}
-        </p>
+      </article>
+    )
+  }
+  const flip = index % 2 === 0
+  return (
+    <article className="group relative grid grid-cols-1 items-end lg:grid-cols-12">
+      <ProjectVisual project={p} className={`aspect-video lg:row-start-1 ${flip ? 'lg:col-span-8 lg:col-start-5' : 'lg:col-span-8 lg:col-start-1'}`} />
+      <div className={`glass relative z-[5] mx-3 -mt-16 space-y-4 rounded-[1.75rem] p-6 sm:p-8 lg:row-start-1 lg:mx-0 lg:mt-0 lg:-mb-10 ${flip ? 'lg:col-span-5 lg:col-start-1' : 'lg:col-span-5 lg:col-start-8'}`}>
+        <Title project={p} className="text-[clamp(1.4rem,7.4vw,1.875rem)] leading-tight sm:text-[2.6rem]" />
+        <p className="text-soft">{meta}</p>
+        <p className="text-lg leading-snug">{p.summary}</p>
+        <Tech project={p} count={5} />
+        {links}
       </div>
-    </Link>
+    </article>
+  )
+}
+
+/** Compact version for the grid on the Projects page and for projects without a screenshot. */
+export default function ProjectCard({ project: p }) {
+  return (
+    <article className="group relative flex h-full flex-col">
+      <ProjectVisual project={p} className="aspect-video" />
+      <div className="flex flex-1 flex-col gap-3 px-1 pt-5">
+        <Title project={p} className="text-2xl" />
+        <p className="text-lg leading-snug text-soft">{p.summary}</p>
+        <div className="mt-auto space-y-2 pt-2">
+          <Tech project={p} count={3} />
+          <div className="flex min-h-11 flex-wrap items-center gap-x-6"><Outside project={p} /></div>
+        </div>
+      </div>
+    </article>
   )
 }
